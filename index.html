@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Builder</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-laptop-code"></i> Portfolio Builder
+        </div>
+        <button id="theme-toggle" class="theme-btn" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Step 1: Template Selection -->
+        <section id="step-1" class="step active">
+            <h2>1. Choose a Portfolio Template</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Select a design that fits your personal brand.</p>
+            
+            <div class="template-grid">
+                <div class="template-card" data-template="modern">
+                    <div class="template-preview modern-preview">Modern</div>
+                    <h3>Modern</h3>
+                    <p class="template-desc">Clean, spacious layout with a focus on typography.</p>
+                </div>
+                <div class="template-card" data-template="minimal">
+                    <div class="template-preview minimal-preview">Minimal</div>
+                    <h3>Minimal</h3>
+                    <p class="template-desc">Simple, centered design without distractions.</p>
+                </div>
+                <div class="template-card" data-template="dark">
+                    <div class="template-preview dark-preview">Dark Space</div>
+                    <h3>Dark Space</h3>
+                    <p class="template-desc">Sleek dark theme perfect for developers.</p>
+                </div>
+                <div class="template-card" data-template="colorful">
+                    <div class="template-preview colorful-preview">Colorful</div>
+                    <h3>Colorful</h3>
+                    <p class="template-desc">Vibrant background to make your profile pop.</p>
+                </div>
+                <div class="template-card" data-template="professional">
+                    <div class="template-preview professional-preview">Professional</div>
+                    <h3>Professional</h3>
+                    <p class="template-desc">Classic sidebar layout for a resume-like feel.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: User Data Form -->
+        <section id="step-2" class="step hidden">
+            <div class="step-header">
+                <h2>2. Enter Your Details</h2>
+                <button class="btn-secondary" id="back-to-templates"><i class="fas fa-arrow-left"></i> Change Template</button>
+            </div>
+            
+            <form id="portfolio-form" class="builder-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="user-name" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Photo</label>
+                        <input type="file" id="user-photo" accept="image/*">
+                        <div class="photo-preview-container">
+                            <img id="photo-preview" src="" alt="Preview" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>About Me</label>
+                    <textarea id="user-about" rows="4" required placeholder="I am a passionate developer with experience in..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Skills (comma separated)</label>
+                    <input type="text" id="user-skills" required placeholder="e.g. HTML, CSS, JavaScript, React, Node.js">
+                </div>
+                
+                <div class="form-section">
+                    <h3>Contact Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="user-email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="user-phone" placeholder="+1 234 567 890">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>LinkedIn (URL)</label>
+                            <input type="url" id="user-linkedin" placeholder="https://linkedin.com/in/johndoe">
+                        </div>
+                        <div class="form-group">
+                            <label>GitHub (URL)</label>
+                            <input type="url" id="user-github" placeholder="https://github.com/johndoe">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-header">
+                        <h3>Projects</h3>
+                        <button type="button" id="add-project-btn" class="btn-sm"><i class="fas fa-plus"></i> Add Project</button>
+                    </div>
+                    <div id="projects-container">
+                        <!-- Dynamic Project Inputs go here -->
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary w-100" style="margin-top: 1.5rem; font-size: 1.1rem; padding: 1rem;">
+                    <i class="fas fa-magic"></i> Generate Portfolio
+                </button>
+            </form>
+        </section>
+
+        <!-- Step 3: Live Preview -->
+        <section id="step-3" class="step hidden">
+            <div class="preview-actions">
+                <button class="btn-secondary" id="edit-details"><i class="fas fa-edit"></i> Edit Details</button>
+                <button class="btn-primary" id="download-pdf"><i class="fas fa-download"></i> Download as PDF</button>
+            </div>
+            
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 1rem;">
+                <i class="fas fa-info-circle"></i> This is a live preview of your generated portfolio.
+            </p>
+
+            <div id="portfolio-preview-container">
+                <!-- Dynamically generated portfolio will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
